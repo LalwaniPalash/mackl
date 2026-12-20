@@ -1,0 +1,56 @@
+name: Mackl
+options:
+  bundleIdPrefix: com.palashlalwani
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+packages:
+  WebRTC:
+    url: https://github.com/stasel/WebRTC
+    exactVersion: 159.0.0
+  hummingbird:
+    url: https://github.com/hummingbird-project/hummingbird
+    majorVersion: 2.0.0
+  hummingbird-websocket:
+    url: https://github.com/hummingbird-project/hummingbird-websocket
+    majorVersion: 2.0.0
+targets:
+  Mackl:
+    type: application
+    platform: macOS
+    sources: [Sources/Mackl]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.palashlalwani.mackl
+        MACOSX_DEPLOYMENT_TARGET: 15.0
+        SWIFT_VERSION: 6.0
+        SWIFT_STRICT_CONCURRENCY: complete
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: false
+        CODE_SIGN_INJECT_BASE_ENTITLEMENTS: true
+        CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION: true
+        INFOPLIST_KEY_LSUIElement: true
+        INFOPLIST_KEY_NSScreenCaptureUsageDescription: Mackl needs the screen to stream it to your paired phone.
+        INFOPLIST_FILE: Info.plist
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    dependencies:
+      - package: WebRTC
+        product: WebRTC
+      - package: hummingbird
+        product: Hummingbird
+      - package: hummingbird-websocket
+        product: HummingbirdWebSocket
+    scheme:
+      testTargets: [MacklTests]
+  MacklTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests/MacklTests]
+    dependencies: [target: Mackl]
+    settings:
+      base:
+        SWIFT_VERSION: 6.0
+        SWIFT_STRICT_CONCURRENCY: complete
+        GENERATE_INFOPLIST_FILE: true

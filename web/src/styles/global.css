@@ -1,0 +1,844 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.41px;
+}
+body {
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+/* Not the hidden haptic switch (Key.tsx): iOS only buzzes for a native switch. */
+button,
+input:not([type="checkbox"]) {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+/* iOS paints the status bar and keyboard gaps with the page background: black while the Mac is on screen. */
+html:has(.mackl-app),
+html:has(.mackl-app) body,
+html:has(.mackl-app) #root {
+  background: #000;
+}
+.mackl-app {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+}
+.stream-viewport {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  touch-action: none;
+}
+.stream-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+.intro-screen,
+.macs-screen,
+.connect-screen {
+  width: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: calc(24px + var(--sat)) max(16px, var(--sar)) calc(32px + var(--sab))
+    max(16px, var(--sal));
+  background: var(--bg);
+}
+.intro-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: calc(48px + var(--sat));
+}
+.intro-mark {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: linear-gradient(#3a3a3c, #1c1c1e);
+  color: #fff;
+  font-size: 42px;
+}
+.intro-screen h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 41px;
+}
+.intro-screen > p {
+  max-width: 360px;
+  margin: 8px 0 28px;
+  color: var(--fg2);
+}
+.intro-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: min(100%, 420px);
+  overflow: hidden;
+  text-align: left;
+  background: var(--cell);
+  border-radius: 26px;
+}
+.intro-steps > li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 84px;
+  padding: 14px 16px 14px 52px;
+  position: relative;
+}
+.intro-steps > li + li::before,
+.ios-group > * + *::before,
+.mac-row + .mac-row::before {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 16px;
+  border-top: 0.5px solid var(--sep);
+}
+.intro-steps b {
+  font-weight: 600;
+}
+.intro-steps span {
+  color: var(--fg2);
+  font-size: 15px;
+  line-height: 20px;
+}
+.intro-primary {
+  width: min(100%, 420px);
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  margin-top: 22px;
+  border-radius: 14px;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.intro-link {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 12px;
+  color: var(--blue);
+}
+.macs-screen {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.macs-nav {
+  height: 28px;
+  display: flex;
+  justify-content: flex-end;
+  color: var(--blue);
+}
+.macs-nav button {
+  min-height: 44px;
+  color: var(--blue);
+}
+.ios-group {
+  position: relative;
+  margin-bottom: 18px;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--cell);
+}
+.ios-section-title {
+  padding: 4px 16px 6px;
+  color: var(--fg2);
+  font-size: 13px;
+  line-height: 18px;
+}
+.mac-row {
+  position: relative;
+}
+.mac-row-main {
+  width: 100%;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  text-align: left;
+}
+.mac-row-main b {
+  font-weight: 400;
+}
+.mac-row-main small,
+.mac-foot {
+  color: var(--fg2);
+  font-size: 15px;
+  line-height: 20px;
+}
+.online-dot,
+.offline-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 6px 1px 0;
+  border-radius: 50%;
+  background: var(--green);
+}
+.offline-dot {
+  background: var(--fg3);
+}
+.mac-edit-actions {
+  display: flex;
+  gap: 12px;
+  padding: 0 16px 8px 60px;
+}
+.rename-form {
+  padding: 0 16px 10px 60px;
+}
+.rename-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--sep);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.mac-foot {
+  display: block;
+  padding: 0 16px 8px 60px;
+  font-size: 13px;
+}
+.group-foot {
+  margin: -10px 16px 18px;
+  color: var(--fg2);
+  font-size: 13px;
+  line-height: 18px;
+}
+.screen-error {
+  color: var(--red);
+}
+.confirm-card {
+  max-width: 420px;
+  margin: 0 auto 18px;
+  padding: 18px 16px;
+  border-radius: 20px;
+  background: var(--cell);
+}
+.confirm-card h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+.confirm-card p {
+  margin: 0 0 8px;
+  color: var(--fg2);
+}
+.confirm-card > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.connect-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.connect-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+}
+.connect-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+.connect-status {
+  margin: 0;
+  color: var(--fg2);
+  font-size: 15px;
+}
+.connect-meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.connect-actions {
+  display: flex;
+  gap: 12px;
+}
+.connect-retry-btn,
+.sheet-text-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--blue);
+  font-weight: 500;
+}
+.connect-pair-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 420px);
+}
+.connect-pair-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--sep);
+  border-radius: 10px;
+  background: var(--cell);
+  font-size: 16px;
+}
+.connect-hairline-track {
+  width: 160px;
+  height: 2px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: var(--fill);
+}
+.connect-hairline-bar {
+  width: 48px;
+  height: 100%;
+  background: var(--blue);
+  animation: connect-scan 1.4s linear infinite;
+}
+@keyframes connect-scan {
+  from {
+    transform: translateX(-48px);
+  }
+  to {
+    transform: translateX(160px);
+  }
+}
+.mackl-handle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(28, 28, 30, 0.86);
+  color: #fff;
+  touch-action: none;
+}
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.38);
+}
+.sheet-content {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: 520px;
+  max-height: 88dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: 8px max(16px, var(--sar)) calc(24px + var(--sab))
+    max(16px, var(--sal));
+  border-radius: 30px 30px 0 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+.sheet-scroll {
+  max-height: calc(88dvh - 24px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.sheet-grab-bar {
+  width: 36px;
+  height: 5px;
+  margin: 0 auto 10px;
+  border-radius: 4px;
+  background: var(--fg3);
+}
+.sheet-header {
+  padding: 4px 4px 14px;
+}
+.sheet-header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.sheet-header strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 600;
+}
+.sheet-header .status-line {
+  margin-top: -6px; /* the 44px Disconnect button sets the row above */
+}
+.sheet-header-note,
+.sheet-clip-note {
+  color: var(--fg2);
+  font-size: 13px;
+  line-height: 18px;
+}
+.sheet-row {
+  position: relative;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+}
+.sheet-row-label {
+  flex: 1;
+}
+.ios-group .sheet-row + .sheet-row::before {
+  left: 16px;
+}
+.sheet-text-btn--danger {
+  color: var(--red);
+}
+.sheet-clip-preview {
+  padding: 8px 16px;
+  overflow: hidden;
+  color: var(--fg2);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ios-switch {
+  width: 51px;
+  height: 31px;
+  flex: none;
+  padding: 2px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+.ios-switch span {
+  display: block;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 160ms ease;
+}
+.ios-switch[aria-checked="true"] {
+  background: var(--green);
+}
+.ios-switch[aria-checked="true"] span {
+  transform: translateX(20px);
+}
+.segmented-control {
+  display: flex;
+  max-width: 100%;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--fill);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.segmented-control button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.segmented-control button.is-selected {
+  background: var(--cell);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  .segmented-control button.is-selected {
+    background: #636366;
+  }
+}
+.window-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.45);
+}
+.window-picker-card {
+  width: min(420px, 100%);
+  padding: 16px;
+  border-radius: 26px;
+  background: var(--cell);
+}
+.window-picker-title {
+  margin-bottom: 8px;
+  color: var(--fg2);
+}
+.window-picker-option,
+.window-picker-close {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  border-bottom: 0.5px solid var(--sep);
+  text-align: left;
+}
+.window-picker-close {
+  justify-content: center;
+  margin-top: 8px;
+  border: 0;
+  color: var(--blue);
+}
+.files-panel {
+  padding: 4px 16px 8px;
+}
+.files-send {
+  display: inline-flex;
+}
+.files-send input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.files-heading {
+  padding: 10px 0 4px;
+  color: var(--fg2);
+  font-size: 13px;
+}
+.files-item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0.5px solid var(--sep);
+  text-align: left;
+}
+.files-item small {
+  color: var(--fg2);
+}
+.keyboard-hidden-input {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  font-size: 16px;
+  line-height: 1;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  pointer-events: none;
+}
+.keyboard-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+}
+.keyboard-bar,
+.term-keys {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 46px;
+  flex-shrink: 0;
+  padding: 0 max(8px, var(--sar)) 0 max(8px, var(--sal));
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: #1c1c1e;
+  color: #fff;
+  letter-spacing: normal;
+}
+.keyboard-bar {
+  justify-content: space-between;
+}
+.term-keys {
+  margin: 0 calc(-1 * max(4px, var(--sar))) 0 calc(-1 * max(4px, var(--sal)));
+}
+.keyboard-bar::-webkit-scrollbar,
+.term-keys::-webkit-scrollbar {
+  display: none;
+}
+.keyboard-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.kbd-key,
+.term-keys .key {
+  flex: none;
+  min-width: 36px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.kbd-key:active,
+.term-keys .key:active {
+  background: rgba(120, 120, 128, 0.32);
+}
+.term-keys .key {
+  min-width: 40px;
+}
+/* The status bar inset belongs here, not on .term-host: FitAddon counts its parent's padding as rows,
+   and the terminal then grows over the key row (Home Screen app only, where --sat is not 0). */
+.term-view {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: #08090a;
+  padding: max(4px, var(--sat)) max(4px, var(--sar)) 0 max(4px, var(--sal));
+}
+.term-host {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  letter-spacing: normal; /* xterm measures its cell from this */
+  user-select: text;
+  -webkit-user-select: text;
+}
+.term-ended {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--cell);
+  color: var(--fg);
+}
+@media (orientation: landscape) and (min-width: 600px) {
+  .sheet-content {
+    left: auto;
+    right: 0;
+    max-width: 420px;
+    max-height: 100dvh;
+    border-radius: 30px 0 0 30px;
+  }
+  .sheet-scroll {
+    max-height: calc(100dvh - 24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .connect-hairline-bar,
+  .ios-switch span {
+    animation: none;
+    transition: none;
+  }
+  .sheet-content[data-vaul-drawer] {
+    transition: opacity 160ms linear !important;
+  }
+}
+.intro-steps i {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fill);
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ios-group > * {
+  position: relative;
+}
+.ios-group > .mac-row + *::before,
+.quick-action + .quick-action::before {
+  left: 60px;
+}
+.macs-title {
+  margin: 8px 4px 16px;
+  font-size: 34px;
+  line-height: 41px;
+}
+.mac-row-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.row-icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #8e8e93;
+  color: #fff;
+}
+.quick-action {
+  justify-content: flex-start;
+}
+.sheet-nav-row,
+.sheet-action-row {
+  width: 100%;
+  text-align: left;
+}
+.sheet-action-row {
+  color: var(--blue);
+}
+.sheet-action-row.sheet-text-btn--danger {
+  color: var(--red);
+}
+.sheet-row-value {
+  max-width: 60%;
+  overflow: hidden;
+  color: var(--fg2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sheet-chevron {
+  color: var(--fg3);
+  font-size: 24px;
+}
+.status-line {
+  color: var(--fg2);
+  font-size: 13px;
+  line-height: 18px;
+}
+.kbd-key {
+  position: relative;
+}
+.kbd-key-underline {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 7px;
+  height: 2px;
+  background: #0a84ff;
+}
+.term-keys .key.is-on {
+  background: #0a84ff;
+}
+.sheet-header .sheet-text-btn {
+  flex: none;
+  padding: 0 4px;
+}
+.sheet-header .status-line {
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+}
+.intro-screen > * {
+  flex-shrink: 0;
+}
+.scan-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+  color: #fff;
+}
+.scan-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scan-frame {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(70vw, 70dvh, 300px);
+  aspect-ratio: 1;
+  border: 3px solid #fff;
+  border-radius: 26px;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.45);
+  clip-path: inset(-100vmax);
+}
+.scan-screen .scan-cancel {
+  position: absolute;
+  top: calc(8px + var(--sat));
+  left: max(16px, var(--sal));
+  min-width: 44px;
+  min-height: 44px;
+  color: #fff;
+  font-weight: 600;
+}
+.scan-screen p {
+  position: absolute;
+  inset: auto max(24px, var(--sal)) calc(32px + var(--sab));
+  margin: 0;
+  text-align: center;
+}

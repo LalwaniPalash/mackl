@@ -1,0 +1,11 @@
+node_modules/
+dist/
+agent/build/
+agent/.build/
+agent/*.xcodeproj/
+*.log
+agent/Config/Signing.local.xcconfig
+deploy/wrangler.local.jsonc
+.DS_Store
+tasks/probe-pages/dev-fixtures/
+tasks/r1-ios-shots/

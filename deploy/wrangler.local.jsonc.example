@@ -1,0 +1,7 @@
+{
+  "name": "mackl",
+  "compatibility_date": "2026-12-18",
+  "assets": { "directory": "../web/dist" },
+  "account_id": "<cloudflare-account-id>",
+  "routes": [{ "pattern": "example.com", "custom_domain": true }]
+}

@@ -1,0 +1,18 @@
+name: KB
+options: {deploymentTarget: {iOS: "26.0"}}
+targets:
+  KBHost:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings: {PRODUCT_BUNDLE_IDENTIFIER: test.kb.host, GENERATE_INFOPLIST_FILE: YES, CODE_SIGNING_ALLOWED: NO}
+  KBUI:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UI]
+    dependencies: [{target: KBHost}]
+    settings: {PRODUCT_BUNDLE_IDENTIFIER: test.kb.ui, GENERATE_INFOPLIST_FILE: YES, CODE_SIGNING_ALLOWED: NO, SWIFT_VERSION: "5"}
+schemes:
+  KB:
+    build: {targets: {KBHost: all, KBUI: [test]}}
+    test: {targets: [KBUI]}
