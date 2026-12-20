@@ -4,7 +4,7 @@
 ![macOS 15+](https://img.shields.io/badge/macOS-15%2B-blue.svg)
 ![Version](https://img.shields.io/badge/version-0.1.0-green.svg)
 
-Control your Mac from your iPhone: its screen, a trackpad, the keyboard and a real terminal, over your own Tailscale network.
+Control your Mac from your iPhone or Android phone: its screen, a trackpad, the keyboard and a real terminal, over your own Tailscale network.
 No account, no relay server, no subscription.
 
 ![Mackl on an iPhone: a Mac's screen in landscape, and the terminal with its key row](docs/media/hero.png)
@@ -25,13 +25,13 @@ No account, no relay server, no subscription.
 
 ## Install
 
-You need macOS 15 or newer, an iPhone with iOS 26 or newer, and [Tailscale](https://tailscale.com/download) signed in on both.
+You need macOS 15 or newer, an iPhone with iOS 26 or newer or an Android phone, and [Tailscale](https://tailscale.com/download) signed in on both.
 
 1. Download `Mackl-0.1.0.dmg` from [Releases](https://github.com/LalwaniPalash/mackl/releases), open it and drag Mackl to Applications.
 2. Open Mackl. macOS says it could not verify the app, because it is not notarized by Apple. Click Done, then go to
    System Settings > Privacy & Security, scroll down and click **Open Anyway**.
 3. Mackl's panel opens from the menu bar. Click **Set up Tailscale** if it shows that button, then grant **Screen Recording** and **Accessibility**.
-4. On the iPhone, scan the QR code with the Camera, then Share > **Add to Home Screen**. Open Mackl from the Home Screen.
+4. Scan the QR code with the phone's camera and add the page to the Home Screen: Share > **Add to Home Screen** on an iPhone, the browser's menu on Android. Open Mackl from the Home Screen.
 
 Mackl starts at login from then on. You grant the two permissions once. Updates keep them.
 
@@ -84,13 +84,13 @@ reachable over HTTPS from your tailnet. The phone app (hosted at mackl.palashlal
 Mac) opens a WebSocket to the Mac, proves it holds the pairing token, then gets the screen as a WebRTC video track
 and sends input, terminal bytes and sound over WebRTC data channels. Nothing goes through a server we run: the
 hosted page is static files, and the stream flows between your devices inside your tailnet. Two things leave it: the daily update check goes to GitHub,
-and alerts reach the iPhone through Apple's push service, encrypted.
+and alerts reach the phone through Apple's or Google's push service, encrypted.
 
 ## What it does not do
 
 - Wake a sleeping Mac, or work with a MacBook's lid closed. A screen that has only gone dark is fine: connecting turns it back on.
 - Work without Tailscale (or another way to reach the Mac over HTTPS). There is no relay.
-- Support Android or Windows/Linux hosts.
+- Control a Windows or Linux computer. The computer has to be a Mac.
 - Replace screen sharing for video: it targets low latency over quality.
 
 ## Security
