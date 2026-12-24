@@ -11,7 +11,7 @@ const alertStore = () => (self as unknown as { MacklAlerts: AlertStore }).MacklA
 /** Per-Mac alert counts + last 3, written by the service worker (public/alerts-store.js). */
 export const readAlerts = (): Promise<Record<string, MacAlerts>> => alertStore().readAlerts();
 
-export const ALERTS_OFF_NOTE = 'To turn alerts off, open Settings > Notifications > Mackl.';
+export const ALERTS_OFF_NOTE = "To turn alerts off, open your phone's notification settings for Mackl.";
 
 /** True when opened from the iPhone Home Screen; iOS only allows web push there. */
 export const isStandalone = (): boolean =>
@@ -51,7 +51,7 @@ function sameKey(subscription: PushSubscription, pub: string): boolean {
 
 export async function turnOnAlerts(): Promise<PushSubscriptionJSON> {
   const permission = await Notification.requestPermission();
-  if (permission !== 'granted') throw new Error('Notifications are blocked. Allow them in Settings > Notifications > Mackl');
+  if (permission !== 'granted') throw new Error("Notifications are blocked. Allow them in your phone's notification settings for Mackl");
   const registration = await navigator.serviceWorker.ready;
   const pair = await vapidPair();
   let subscription = await registration.pushManager.getSubscription();

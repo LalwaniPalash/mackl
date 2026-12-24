@@ -30,7 +30,7 @@ final class T: XCTestCase {
     shot("screen-kb")
     if el("Disconnect").exists { print("STATE RETRY Keyboard row") // iOS eats a tap made while the sheet still glides
       s.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 362, dy: el("Keyboard").frame.midY)).tap(); shot("screen-kb") }
-    if !s.keyboards.firstMatch.exists { tapMid(el("Show iPhone keyboard"), "kb icon"); shot("screen-typing") }
+    if !s.keyboards.firstMatch.exists { tapMid(el("Show phone keyboard"), "kb icon"); shot("screen-typing") }
     tapMid(el("Open controls"), "controls"); tapMid(el("Terminal"), "terminal"); sleep(2)
     shot("term")
     tapMid(el("ctrl"), "ctrl key")

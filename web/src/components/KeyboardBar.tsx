@@ -332,7 +332,7 @@ export function KeyboardBar({ open, inputRef, send }: KeyboardBarProps) {
                 ))}
                 <Key
                   className="kbd-key"
-                  aria-label={typing ? 'Hide iPhone keyboard' : 'Show iPhone keyboard'}
+                  aria-label={typing ? 'Hide phone keyboard' : 'Show phone keyboard'}
                   aria-pressed={typing}
                   onClick={() => {
                     const input = inputRef.current;

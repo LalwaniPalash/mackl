@@ -2,7 +2,7 @@
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![macOS 15+](https://img.shields.io/badge/macOS-15%2B-blue.svg)
-![Version](https://img.shields.io/badge/version-0.1.0-green.svg)
+![Version](https://img.shields.io/badge/version-0.1.1-green.svg)
 
 Control your Mac from your iPhone or Android phone: its screen, a trackpad, the keyboard and a real terminal, over your own Tailscale network.
 No account, no relay server, no subscription.
@@ -27,7 +27,7 @@ No account, no relay server, no subscription.
 
 You need macOS 15 or newer, an iPhone with iOS 26 or newer or an Android phone, and [Tailscale](https://tailscale.com/download) signed in on both.
 
-1. Download `Mackl-0.1.0.dmg` from [Releases](https://github.com/LalwaniPalash/mackl/releases), open it and drag Mackl to Applications.
+1. Download `Mackl-0.1.1.dmg` from [Releases](https://github.com/LalwaniPalash/mackl/releases), open it and drag Mackl to Applications.
 2. Open Mackl. macOS says it could not verify the app, because it is not notarized by Apple. Click Done, then go to
    System Settings > Privacy & Security, scroll down and click **Open Anyway**.
 3. Mackl's panel opens from the menu bar. Click **Set up Tailscale** if it shows that button, then grant **Screen Recording** and **Accessibility**.

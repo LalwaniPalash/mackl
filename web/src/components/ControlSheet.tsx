@@ -270,7 +270,7 @@ export function ControlSheet({
             )}
           </div>
           {clipNote && <p className="group-foot" role="status">{clipNote}</p>}
-          {onScreen && !soundSupported && <p className="group-foot">Sound needs iOS 26 or later.</p>}
+          {onScreen && !soundSupported && <p className="group-foot">Sound needs a newer browser: iOS 26 or later on an iPhone.</p>}
           {onScreen && alertsNote && <p className="group-foot" role="status">{alertsNote}</p>}
           {onScreen && !standalone && <p className="group-foot">Open Mackl from your Home Screen to turn on alerts.</p>}
           {onScreen && standalone && !alertsSupported && <p className="group-foot">Alerts unavailable in this browser</p>}

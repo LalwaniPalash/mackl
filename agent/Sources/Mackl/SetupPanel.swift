@@ -71,7 +71,7 @@ final class SetupModel: ObservableObject {
   var statusText: String {
     if paused { return "Off · phones can't connect" }
     if !missing.isEmpty { return "Needs permission" }
-    return phoneConnected ? "On · iPhone connected" : "On · waiting for your phone"
+    return phoneConnected ? "On · phone connected" : "On · waiting for your phone"
   }
 
   var tailscaleText: String {
@@ -234,7 +234,7 @@ struct SetupView: View {
       {
         Image(nsImage: image).interpolation(.none)
           .padding(8).background(.white, in: RoundedRectangle(cornerRadius: 8))
-        Text("Scan with your iPhone camera, then Add to Home Screen.")
+        Text("Scan with your phone's camera, then add it to the Home Screen.")
           .font(.system(size: 11)).foregroundStyle(.secondary).multilineTextAlignment(.center)
           .fixedSize(horizontal: false, vertical: true)
         Button("Copy link") {

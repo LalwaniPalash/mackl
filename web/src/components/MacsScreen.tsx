@@ -12,7 +12,7 @@ interface Health { id?: string; name?: string; protocol?: number; alerts?: 'reje
 const INTRO_STEPS = [
   ['Install Mackl on your Mac', 'Download it from GitHub. Needs macOS 15 or later.'],
   ['Turn on Tailscale on both', 'Your phone reaches the Mac over your tailnet, so the Mac and the phone both need Tailscale.'],
-  ['Scan the code', "Click Mackl in the Mac's menu bar and scan its code, here or with the iPhone camera. Then tap Share, Add to Home Screen."],
+  ['Scan the code', "Click Mackl in the Mac's menu bar and scan its code, here or with the phone's camera. Then add Mackl to the Home Screen: Share on an iPhone, the browser menu on Android."],
 ] as const;
 
 const POLL_MS = 10_000;
